@@ -108,6 +108,16 @@
     .offline-network-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     @media(prefers-reduced-motion:reduce){.offline-network-video video{visibility:hidden}}
   </style>
+  <style>
+    .hero{min-height:19rem;padding:6.5rem 0 1rem;align-items:center}
+    .hero:after{content:"";position:absolute;right:-3.5rem;bottom:-4.5rem;width:7.5rem;height:9rem;background:var(--red);transform:rotate(38deg);pointer-events:none}
+    .hero-road,.hero-watermark,.hero-bottom{display:none}
+    .hero-content{max-width:36rem}
+    .hero h1{max-width:none;margin:.25rem 0 .7rem;font-size:clamp(3.4rem,9vw,5.3rem);line-height:1;letter-spacing:-.065em}
+    .hero-lede{max-width:31rem;margin:.75rem 0 1.6rem;color:#d0d0d0;font-size:.9rem;line-height:1.5}
+    .button-row{gap:.65rem}
+    @media(max-width:640px){.hero{min-height:20rem;padding:6.2rem 0 1.25rem}.hero h1{font-size:clamp(3.2rem,14vw,4.6rem)}.hero-lede{font-size:.84rem}.hero:after{right:-4rem;bottom:-5rem}}
+  </style>
 </head>
 <body class="locked">
   <a class="skip-link" href="#main">Skip to content</a>
