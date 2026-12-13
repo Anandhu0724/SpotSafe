@@ -10,6 +10,12 @@ export const metadata: Metadata = {
   title: 'SpotSafe',
   description: 'SpotSafe helps people report risky road locations in Kerala so local teams can make them safer.',
   generator: 'SpotSafe',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'SpotSafe',
+    statusBarStyle: 'black-translucent',
+  },
 }
 
 export const viewport: Viewport = {
