@@ -51,8 +51,9 @@
     @media(max-width:640px){#mobileMenu.mobile-menu{top:6.25rem;left:.75rem;width:min(19rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 7rem)}}
     @media(prefers-reduced-motion:reduce){#mobileMenu.mobile-menu{transition:none}}
     body{word-spacing:.015em}.field select{display:block;width:100%;border:1px solid #d7d5d1;border-radius:var(--control);background:#fff;padding:.78rem .9rem;color:var(--ink);font:inherit;font-size:.82rem}.optional-details{margin:1rem 0;padding:1rem;border:1px solid #e0dfdc;border-radius:1rem;background:#faf9f7}.optional-details summary{cursor:pointer;font-weight:700;font-size:.82rem}.optional-details[open] summary{margin-bottom:1rem}.check-row{display:flex;align-items:flex-start;gap:.55rem;margin:.45rem 0;font-size:.78rem}.check-row input{accent-color:#111;margin-top:.25rem}.hazard-field{padding:.75rem;border:1px solid #ddd;border-radius:.75rem}.hazard-field legend{font-size:.78rem;font-weight:700;padding-inline:.3rem}.hazard-options{max-height:14rem;overflow:auto}.map-link-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}.map-link-actions a{display:inline-flex;align-items:center;min-height:2.4rem;padding:.45rem .7rem;border:1px solid #aaa;border-radius:999px;color:#111;font-size:.72rem;font-weight:700;text-decoration:none}.map-link-actions a:hover{background:#111;color:#fff}.map-pin-icon{border-radius:50% 50% 50% 0;background:#0a0a0a!important;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px #0006}.map-pin-icon:after{content:"";display:block;width:6px;height:6px;margin:5px;border-radius:50%;background:#fff;transform:rotate(45deg)}.pending-pin{background:#e8a200!important;border-color:#fff!important}.framework-note{margin-top:1.25rem;padding:1rem 1.2rem;border-left:3px solid var(--red);background:#f7f6f4;font-size:.82rem}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-card{min-height:0;gap:.8rem;justify-content:flex-start}.guide-card summary{cursor:pointer;font-weight:700;font-size:1rem}.guide-card p{margin:.25rem 0 0;color:#575757;font-size:.8rem}.dashboard-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-bottom:1rem}.dashboard-summary article{display:flex;flex-direction:column;gap:.35rem;padding:1rem;border-radius:1rem;background:var(--ink);color:#fff}.dashboard-summary strong{font-size:1.6rem}.dashboard-summary span{font-size:.72rem;color:#c7c7c7}.dashboard-chart{padding:1.2rem;border:1px solid var(--line);border-radius:var(--small);background:#fff}.dashboard-chart h3{margin:0 0 1rem;font-size:1rem}.priority-row{display:grid;grid-template-columns:minmax(7rem,1.25fr) 3fr auto;align-items:center;gap:.8rem;padding:.45rem 0;font-size:.73rem}.priority-track{height:.55rem;border-radius:999px;background:#eeecea;overflow:hidden}.priority-track i{display:block;height:100%;border-radius:inherit;background:#0a0a0a}.priority-row strong{font-variant-numeric:tabular-nums}@media(max-width:640px){.guide-grid{grid-template-columns:1fr}.dashboard-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.priority-row{grid-template-columns:1fr auto;gap:.2rem .6rem}.priority-track{grid-column:1/-1;grid-row:2}.priority-row strong{grid-column:2;grid-row:1}}
-    @media(max-width:640px){
-      .hero h1{font-size:clamp(2.85rem,13.5vw,5.2rem);line-height:1.12;letter-spacing:-.04em;word-spacing:.025em}
+  @media(max-width:640px){
+  .hero h1{font-size:clamp(2.85rem,13.5vw,5.2rem);line-height:1.12;letter-spacing:-.04em;word-spacing:.025em}
+  .hero-brand-mark{object-position:center}
       .section-head h2,.footer-cta h2{line-height:1.08;letter-spacing:-.025em;word-spacing:.03em}
       .step-card h3,.form-card h3,.map-card h3{line-height:1.2;letter-spacing:-.02em;word-spacing:.025em}
     }
@@ -98,19 +99,28 @@
     #offlineNetwork{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:auto;padding:1.25rem;background:rgba(10,10,10,.97);color:#fff}
     .offline-network-card{width:min(100%,34rem);padding:2rem 1.5rem;border:1px solid #333;border-radius:1.5rem;background:#111;text-align:center}
     .offline-network-eyebrow{font:600 .72rem/1.5 monospace;letter-spacing:.18em;text-transform:uppercase;color:#aaa}
-    .offline-network-video{width:12rem;height:12rem;margin:1.5rem auto;overflow:hidden;border:2px solid #d9101c;border-radius:50%;background:#0a0a0a}
-    .offline-network-video video{width:100%;height:100%;object-fit:cover}
+  .offline-network-video{position:relative;width:12rem;height:12rem;margin:1.5rem auto;overflow:hidden;border:2px solid #d9101c;border-radius:50%;background:#0a0a0a}
+  .offline-network-video::after{position:absolute;inset:.65rem;z-index:1;border:4px solid transparent;border-top-color:#d9101c;border-right-color:#fff;border-radius:50%;animation:offline-wheel .9s linear infinite;content:"";pointer-events:none}
+  .offline-network-video.is-playing::after{display:none}
+  .offline-network-video:not(.is-playing) video{visibility:hidden}
+  .offline-network-video video{width:100%;height:100%;object-fit:cover}
+  @keyframes offline-wheel{to{transform:rotate(1turn)}}
+  @media(prefers-reduced-motion:reduce){.offline-network-video::after{animation:none}}
     .offline-network-card h2{margin:.5rem 0;font-size:clamp(2rem,8vw,3rem);line-height:1.08;letter-spacing:-.05em}
     .offline-network-card p{color:#c4c4c4;line-height:1.6}
     .offline-network-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;margin-top:1.25rem}
     .offline-network-actions button{min-height:2.8rem;padding:.65rem 1.1rem;border:1px solid #555;border-radius:999px;background:#d9101c;color:#fff;font:600 .85rem Arial,sans-serif;cursor:pointer}
     .offline-network-actions button+button{background:transparent}
     .offline-network-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-    @media(prefers-reduced-motion:reduce){.offline-network-video video{visibility:hidden}}
+    @media(prefers-reduced-motion:reduce){.offline-network-video video{visibility:hidden}.offline-network-video::after{animation:none}}
   </style>
   <style>
-    .hero-brand-mark{display:block;width:min(25rem,90vw);height:clamp(8rem,16vw,11rem);object-fit:cover;object-position:center;margin:.25rem 0 1rem}
-    @media(max-width:640px){.hero-brand-mark{width:min(22rem,90vw);height:8rem}}
+    .hero-content{display:flex;align-items:center;justify-content:space-between;gap:clamp(2rem,6vw,6rem);width:100%;max-width:76rem}
+    .hero-copy{flex:1 1 0;max-width:34rem}
+    .hero h1{flex:0 1 30rem;width:min(30rem,48%);margin:0}
+    .hero-brand-mark{display:block;width:100%;height:clamp(14rem,22vw,18rem);object-fit:cover;object-position:center;margin:0}
+    .hero-lede{margin:0 0 1.5rem}
+    @media(max-width:900px){.hero-content{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1.25rem}.hero h1{order:0;flex:0 0 auto;width:min(100%,25rem);align-self:center}.hero-brand-mark{height:clamp(13rem,58vw,17rem)}.hero-copy{order:1;max-width:none}.hero-lede{max-width:32rem}}
   </style>
 </head>
 <body class="locked">
@@ -127,7 +137,7 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <div class="hero-road" aria-hidden="true"><svg viewBox="0 0 900 560" preserveAspectRatio="none"><path d="M390 560 C540 435 550 330 355 220 C245 157 270 85 500 0" fill="none" stroke="#d9101c" stroke-width="210"/><path d="M390 560 C540 435 550 330 355 220 C245 157 270 85 500 0" fill="none" stroke="#fff" stroke-width="150"/><path d="M390 560 C540 435 550 330 355 220 C245 157 270 85 500 0" fill="none" stroke="#0a0a0a" stroke-width="132"/><path d="M390 560 C540 435 550 330 355 220 C245 157 270 85 500 0" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="23 22"/></svg></div><div class="hero-watermark" aria-hidden="true">KERALA</div>
-      <div class="shell"><div class="hero-content"><h1 id="heroTitle"><img class="hero-brand-mark" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/S%20%282%29-tIytxoI5gd6ALSBGXPHtKmzqIHC8Pb.png" alt="SpotSafe logo"></h1><p class="hero-lede">See a risky place on the road? Take a photo and share where it is. We&apos;ll help local teams make it safer.</p><div class="button-row"><a class="button button-red" href="#report">Report an accident spot <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#map-section">See Kerala map <span aria-hidden="true">↓</span></a></div></div>
+      <div class="shell"><div class="hero-content"><div class="hero-copy"><p class="hero-lede">See a risky place on the road? Take a photo and share where it is. We&apos;ll help local teams make it safer.</p><div class="button-row"><a class="button button-red" href="#report">Report an accident spot <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#map-section">See Kerala map <span aria-hidden="true">↓</span></a></div></div><h1 id="heroTitle"><img class="hero-brand-mark" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/S%20%282%29-tIytxoI5gd6ALSBGXPHtKmzqIHC8Pb.png" alt="SpotSafe logo"></h1></div>
         <div class="hero-bottom"><div class="mission-card"><div class="eyebrow">Mission so far</div><div class="stats"><div class="stat"><strong id="statSpots">0</strong><span>spots reported</span></div><div class="stat"><strong id="statPlaces">0</strong><span>places covered</span></div><div class="stat"><strong id="statIdeas">0</strong><span>fix ideas shared</span></div><div class="stat"><strong id="statBlackSpots">0</strong><span>black spots flagged</span></div><div class="stat"><strong id="statRectified">0</strong><span>rectified</span></div></div></div><p class="safety-tip">Take photos from the footpath or a safe verge. Never stand on the carriageway.</p></div>
       </div>
     </section>
@@ -288,6 +298,9 @@ let satelliteRoadLayer = null;
   <script>
     const offlineNetwork = document.querySelector('#offlineNetwork');
     const offlineVideo = document.querySelector('#offlineNetworkVideo');
+    const offlineVideoFrame = offlineVideo.parentElement;
+    offlineVideo.addEventListener('playing', () => offlineVideoFrame.classList.add('is-playing'));
+    offlineVideo.addEventListener('error', () => offlineVideoFrame.classList.remove('is-playing'));
     const updateOfflineNetwork = () => { offlineNetwork.hidden = navigator.onLine; };
     const retryOffline = () => {
       if (!navigator.onLine) {
