@@ -85,6 +85,13 @@
   @media(max-width:640px){.brand img{width:2.8rem;height:2.8rem}.reports-actions{align-items:center}.table-meta{align-items:flex-start;flex-direction:column;gap:.25rem}}
   .loader-logo,.brand img,#menuLogo,.footer-logos,footer a[href*="instagram.com"]{display:none!important}
   .brand-copy>span{display:none}
+  .brand-mark-frame{position:relative;display:grid;flex:0 0 3.4rem;width:3.4rem;height:3.4rem;place-items:center;border:1px solid rgba(255,255,255,.24);border-radius:1rem;background:rgba(10,10,10,.72);isolation:isolate;overflow:hidden}
+  .brand-mark-frame::before{position:absolute;inset:-45%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 66%,#d9101c 78%,#fff 83%,transparent 92%);content:"";animation:brand-frame-turn 4s linear infinite}
+  .brand-mark-frame::after{position:absolute;inset:2px;z-index:-1;border-radius:.85rem;background:#0a0a0a;content:""}
+  .brand-motion-logo{width:2.7rem;height:2.7rem;object-fit:contain;border-radius:.65rem}
+  @keyframes brand-frame-turn{to{transform:rotate(1turn)}}
+  @media(max-width:640px){.brand-mark-frame{flex-basis:2.8rem;width:2.8rem;height:2.8rem}.brand-motion-logo{width:2.25rem;height:2.25rem}}
+  @media(prefers-reduced-motion:reduce){.brand-mark-frame::before{animation:none;background:#d9101c}}
  </style>
  </head>
 <body class="locked">
@@ -195,5 +202,24 @@ let satelliteRoadLayer = null;
     const loader=$('#loader'),fill=$('#loaderFill'),counter=$('#loaderCount');const start=performance.now(),duration=1300;const animateLoader=now=>{const raw=Math.min(1,(now-start)/duration);const eased=raw<.5?4*raw*raw*raw:1-Math.pow(-2*raw+2,3)/2;fill.style.width=`${Math.round(eased*100)}%`;counter.textContent=String(Math.round(eased*100)).padStart(3,'0');if(raw<1)requestAnimationFrame(animateLoader);else{window.setTimeout(()=>{loader.classList.add('exit');document.body.classList.remove('locked');window.setTimeout(()=>loader.remove(),850);},80);}};requestAnimationFrame(animateLoader);
   })();
   </script>
+<script>
+  const brandImage = document.querySelector('.brand img');
+  if (brandImage) {
+    const frame = document.createElement('span');
+    const logoVideo = document.createElement('video');
+    frame.className = 'brand-mark-frame';
+    logoVideo.className = 'brand-motion-logo';
+    logoVideo.src = '/spotsafe-animated-logo.mp4';
+    logoVideo.autoplay = true;
+    logoVideo.loop = true;
+    logoVideo.muted = true;
+    logoVideo.playsInline = true;
+    logoVideo.preload = 'metadata';
+    logoVideo.setAttribute('aria-label', 'Animated SpotSafe logo');
+    frame.append(logoVideo);
+    brandImage.replaceWith(frame);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) logoVideo.pause();
+  }
+</script>
 </body>
 </html>
