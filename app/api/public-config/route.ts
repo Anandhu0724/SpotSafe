@@ -17,6 +17,6 @@ export async function GET() {
 
   return Response.json(
     { configured: true, url, key },
-    { headers: { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600' } },
+    { headers: { 'Cache-Control': 'no-store' } },
   )
 }

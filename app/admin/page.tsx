@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { ReportsDashboard } from '@/components/admin/reports-dashboard'
-import { RecoveryScreen } from '@/components/system/recovery-screen'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -23,19 +22,7 @@ export default async function AdminPage() {
     .eq('user_id', user.id)
     .maybeSingle()
 
-  if (membershipError) {
-    return (
-      <RecoveryScreen
-        actionHref="/admin"
-        actionLabel="Retry access check"
-        eyebrow="Administrator portal"
-        description="SpotSafe could not verify administrator access right now. Report data remains protected while the connection is checked."
-        title="Access verification is unavailable"
-      />
-    )
-  }
-
-  if (!membership) redirect('/admin/login?access=denied')
+  if (membershipError || !membership) redirect('/admin/login?access=denied')
 
   const { data: reports, error: reportsError } = await supabase
     .from('road_reports')
@@ -45,13 +32,12 @@ export default async function AdminPage() {
 
   if (reportsError) {
     return (
-      <RecoveryScreen
-        actionHref="/admin"
-        actionLabel="Retry report list"
-        eyebrow="Administrator portal"
-        description="The private report queue could not be loaded. Your data remains protected; reconnect or try again."
-        title="Reports are temporarily unavailable"
-      />
+      <main className="flex min-h-svh items-center justify-center bg-background px-4 text-foreground">
+        <div className="max-w-lg rounded-xl border border-border bg-card p-6 text-center">
+          <h1 className="text-xl font-semibold">Reports are unavailable</h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">The secure report list could not be loaded. Refresh the page or try again later.</p>
+        </div>
+      </main>
     )
   }
 

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { SignInForm } from '@/components/auth/sign-in-form'
-import { RecoveryScreen } from '@/components/system/recovery-screen'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -19,38 +18,14 @@ type AdminLoginPageProps = {
 export default async function AdminLoginPage({ searchParams }: AdminLoginPageProps) {
   const params = await searchParams
   const supabase = await createClient()
-  const { data: { user }, error: authError } = await supabase.auth.getUser()
-
-  if (authError && authError.name !== 'AuthSessionMissingError') {
-    return (
-      <RecoveryScreen
-        actionHref="/admin/login"
-        actionLabel="Retry sign in"
-        eyebrow="Administrator portal"
-        description="SpotSafe could not reach the account service to check your session. Try again when the connection is available."
-        title="Account verification is unavailable"
-      />
-    )
-  }
+  const { data: { user } } = await supabase.auth.getUser()
 
   if (user) {
-    const { data: membership, error: membershipError } = await supabase
+    const { data: membership } = await supabase
       .from('road_safety_admins')
       .select('user_id')
       .eq('user_id', user.id)
       .maybeSingle()
-
-    if (membershipError) {
-      return (
-        <RecoveryScreen
-          actionHref="/admin/login"
-          actionLabel="Retry access check"
-          eyebrow="Administrator portal"
-          description="The administrator allowlist could not be checked just now. Try again when the connection is available."
-          title="Access verification is unavailable"
-        />
-      )
-    }
 
     if (membership) redirect('/admin')
   }
