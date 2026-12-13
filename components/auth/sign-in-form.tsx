@@ -5,9 +5,9 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
-export function SignInForm() {
+export function SignInForm({ accessDenied = false }: { accessDenied?: boolean }) {
   const router = useRouter()
-  const [email, setEmail] = useState('ananthuk012@gmail.com')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -19,7 +19,7 @@ export function SignInForm() {
 
     try {
       const supabase = createClient()
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       })
@@ -30,12 +30,31 @@ export function SignInForm() {
         } else if (error.status === 429) {
           setErrorMessage('Too many sign-in attempts. Please wait and try again.')
         } else {
-          setErrorMessage('Email or password did not match.')
+          setErrorMessage('Email or password did not match an approved administrator account.')
         }
         return
       }
 
-      router.replace('/auth/account')
+      const userId = data.user?.id
+      if (!userId) {
+        await supabase.auth.signOut()
+        setErrorMessage('Administrator access could not be verified. Please try again.')
+        return
+      }
+
+      const { data: membership, error: membershipError } = await supabase
+        .from('road_safety_admins')
+        .select('user_id')
+        .eq('user_id', userId)
+        .maybeSingle()
+
+      if (membershipError || !membership) {
+        await supabase.auth.signOut()
+        setErrorMessage('This account is not approved for administrator access.')
+        return
+      }
+
+      router.replace('/admin')
       router.refresh()
     } catch {
       setErrorMessage('We could not connect to the account service. Please try again.')
@@ -46,14 +65,15 @@ export function SignInForm() {
 
   return (
     <section className="rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-xl sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Road Safety Mission</p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight">Welcome back</h1>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">Sign in with the email and password you chose for your account.</p>
-      <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
-        <div className="space-y-2">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">SpotSafe administrator portal</p>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight">Administrator sign-in</h1>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Sign in with an account that has been approved for SpotSafe administration.</p>
+      {accessDenied ? <p className="mt-5 rounded-lg border border-border bg-muted p-3 text-sm leading-relaxed" role="status">This account is not approved for administrator access.</p> : null}
+      <form className="mt-7 flex flex-col gap-5" onSubmit={handleSubmit}>
+        <div className="flex flex-col gap-2">
           <label className="text-sm font-medium" htmlFor="signin-email">Email address</label>
           <input
-            autoComplete="email"
+            autoComplete="username"
             className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
             id="signin-email"
             name="email"
@@ -63,7 +83,7 @@ export function SignInForm() {
             value={email}
           />
         </div>
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
           <label className="text-sm font-medium" htmlFor="signin-password">Password</label>
           <input
             autoComplete="current-password"
@@ -82,15 +102,12 @@ export function SignInForm() {
           disabled={isSubmitting}
           type="submit"
         >
-          {isSubmitting ? 'Signing in…' : 'Sign in'}
+          {isSubmitting ? 'Checking access…' : 'Sign in'}
         </button>
       </form>
-      <p className="mt-6 text-sm text-muted-foreground">
-        New here?{' '}
-        <Link className="font-semibold text-foreground underline underline-offset-4" href="/auth/sign-up">Create an account</Link>
-      </p>
+      <p className="mt-5 text-xs leading-relaxed text-muted-foreground">Public account creation is disabled. Administrator membership is managed securely.</p>
       <Link className="mt-5 inline-flex text-xs text-muted-foreground underline underline-offset-4" href="/index.html">
-        Back to Road Safety Mission
+        Back to SpotSafe
       </Link>
     </section>
   )

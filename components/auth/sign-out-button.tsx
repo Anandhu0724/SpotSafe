@@ -19,7 +19,7 @@ export function SignOutButton() {
         setErrorMessage('We could not sign you out. Please try again.')
         return
       }
-      router.replace('/auth/login')
+      router.replace('/admin/login')
       router.refresh()
     } catch {
       setErrorMessage('We could not connect to the account service. Please try again.')
