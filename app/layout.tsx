@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
+import { NetworkStatus } from '@/components/system/network-status'
 import './globals.css'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
@@ -29,6 +30,7 @@ export default function RootLayout({
     <html lang="en" className="bg-background">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         {children}
+        <NetworkStatus />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { RecoveryScreen } from '@/components/system/recovery-screen'
 import { createClient } from '@/lib/supabase/client'
 
 export function SignInForm({ accessDenied = false }: { accessDenied?: boolean }) {
@@ -10,6 +11,7 @@ export function SignInForm({ accessDenied = false }: { accessDenied?: boolean })
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
+  const [networkIssue, setNetworkIssue] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -48,7 +50,13 @@ export function SignInForm({ accessDenied = false }: { accessDenied?: boolean })
         .eq('user_id', userId)
         .maybeSingle()
 
-      if (membershipError || !membership) {
+      if (membershipError) {
+        await supabase.auth.signOut()
+        setNetworkIssue(true)
+        return
+      }
+
+      if (!membership) {
         await supabase.auth.signOut()
         setErrorMessage('This account is not approved for administrator access.')
         return
@@ -57,10 +65,27 @@ export function SignInForm({ accessDenied = false }: { accessDenied?: boolean })
       router.replace('/admin')
       router.refresh()
     } catch {
-      setErrorMessage('We could not connect to the account service. Please try again.')
+      try {
+        await createClient().auth.signOut()
+      } catch {
+        // Server-side admin membership checks still protect report access if sign-out is offline.
+      }
+      setNetworkIssue(true)
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  if (networkIssue) {
+    return (
+      <RecoveryScreen
+        actionLabel="Back to sign in"
+        eyebrow="Administrator portal"
+        description="The account service could not be reached. Reconnect, then return to sign in."
+        onAction={() => setNetworkIssue(false)}
+        title="Connection interrupted"
+      />
+    )
   }
 
   return (
