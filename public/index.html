@@ -131,8 +131,8 @@
     @media(prefers-reduced-motion:reduce){.offline-network-video video{visibility:hidden}.offline-network-video::after{animation:none}}
   </style>
   <style>
-    .hero{min-height:0;padding:8.5rem 0 2.5rem}
-    .hero-road{inset:auto -2rem -6rem 44%;width:68%;height:68%;opacity:.24}
+    .hero{min-height:0;padding:8.5rem 0 2.5rem;background:radial-gradient(ellipse at 18% 16%,rgba(120,20,27,.22),transparent 42%),linear-gradient(118deg,#170d0e 0%,#100d0e 48%,#090909 100%)}
+    .hero-road{display:none}
     .hero-watermark{display:none}
     .hero-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(20rem,.92fr);align-items:center;gap:clamp(2rem,5vw,5rem);width:100%;max-width:76rem}
     .hero-copy{grid-column:1;grid-row:1;max-width:36rem}
@@ -145,7 +145,8 @@
     .hero-stage-detail{min-height:1.5rem;margin:.65rem 0 0;color:#c5c5c5;font-size:.82rem;line-height:1.5}
     .hero-lede{max-width:30rem;margin:1rem 0 1.5rem;color:#c5c5c5;font-size:.95rem}
     .hero-copy .button-row{margin-top:1.6rem}
-    .hero-scene{position:relative;grid-column:2;grid-row:1 / span 2;aspect-ratio:1/1;width:100%;max-width:34rem;justify-self:end;overflow:hidden;border:1px solid #303030;border-radius:1.5rem;background:#101010}
+    .hero-scene{position:relative;grid-column:2;grid-row:1 / span 2;aspect-ratio:1/1;width:100%;max-width:34rem;justify-self:end;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:1.5rem;background:radial-gradient(ellipse at 22% 14%,rgba(130,28,34,.24),transparent 52%),linear-gradient(145deg,#1b1011 0%,#120e0f 54%,#0b0b0b 100%);transition:border-color .3s ease,box-shadow .3s ease}
+    .hero-scene:hover{border-color:rgba(255,255,255,.3);box-shadow:0 1.5rem 4rem rgba(0,0,0,.24)}
     .hero-scene svg{position:absolute;inset:0;width:100%;height:100%}
     .hero-scene .scene-road{fill:#202020;stroke:#f3f3f3;stroke-width:10}
     .hero-scene .scene-road-edge{fill:none;stroke:var(--red);stroke-width:4}
@@ -422,16 +423,20 @@ let satelliteRoadLayer = null;
         3: 'Share a practical idea and help move the spot toward action.',
       }
 
-      stageButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-          const stage = button.dataset.heroStage
-          scene.dataset.stage = stage
-          scene.setAttribute('aria-label', stageDescriptions[stage])
-          document.getElementById('heroStageDetail').textContent = stageDescriptions[stage]
-          stageButtons.forEach((stageButton) => {
-            stageButton.setAttribute('aria-pressed', String(stageButton === button))
-          })
+      const activateStage = (button) => {
+        const stage = button.dataset.heroStage
+        scene.dataset.stage = stage
+        scene.setAttribute('aria-label', stageDescriptions[stage])
+        document.getElementById('heroStageDetail').textContent = stageDescriptions[stage]
+        stageButtons.forEach((stageButton) => {
+          stageButton.setAttribute('aria-pressed', String(stageButton === button))
         })
+      }
+
+      stageButtons.forEach((button) => {
+        button.addEventListener('click', () => activateStage(button))
+        button.addEventListener('pointerenter', () => activateStage(button))
+        button.addEventListener('focus', () => activateStage(button))
       })
     })()
   </script>
