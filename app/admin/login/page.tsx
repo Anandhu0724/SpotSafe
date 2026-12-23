@@ -37,7 +37,7 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
           SpotSafe
         </Link>
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Administrator portal</p>
-        <SignInForm accessDenied={params.access === 'denied'} />
+        <SignInForm accessDenied={params.access === 'denied'} defaultEmail="nssunitno.180@gmail.com" />
       </div>
     </main>
   )
