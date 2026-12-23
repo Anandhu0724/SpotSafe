@@ -95,6 +95,9 @@ export function SignInForm({ accessDenied = false, defaultEmail = '' }: { access
             type="password"
             value={password}
           />
+          <Link className="self-end text-xs text-muted-foreground underline underline-offset-4" href="/admin/reset-password">
+            Forgot password?
+          </Link>
         </div>
         {errorMessage ? <p className="text-sm text-destructive" role="alert">{errorMessage}</p> : null}
         <button
